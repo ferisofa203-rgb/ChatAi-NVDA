@@ -1,10 +1,15 @@
 {
-    "version": "2.2.4.1",
-    "release_date": "2026-11-23",
-    "title": "TeamTalk Music Player v2.2.4.1",
+    "version": "2.2.4.2",
+    "release_date": "2026-12-02",
+    "title": "TeamTalk Music Player v2.2.4.2",
     "changelog": [
-        "fixed some minor bugs and maintenance update"
+        "TeamTalk Music Player v2.2.4.2 maintenance release",
+        "Fixed: YouTube Bridge header overflow error (UND_ERR_HEADERS_OVERFLOW) on Windows and Linux. Raised internal Undici maxHeaderSize and NODE_OPTIONS --max-http-header-size to 65536 bytes across the bridge binary, launcher, systemd service, and Python process manager, and fixed the potProcess ReferenceError on shutdown.",
+        "Fixed: yt-dlp fallback JavaScript challenge solving on Linux VPS and Windows. Bundled yt-dlp-ejs in Linux builds and the in-app yt-dlp updater, fixed remote_components format, validated Node.js 22+ and QuickJS versions, and updated setup.sh to automatically install or upgrade Node.js 22+.",
+        "Fixed (Linux VPS): In-chat 'update now' now runs update.sh outside the bot systemd ProtectSystem=strict sandbox via systemd-run with logging to updater.log, preventing silent failures and version rollbacks. Added 'update force' to reinstall the current version when already up to date.",
+        "Enhanced (Linux VPS): setup.sh now automatically updates itself from GitHub Releases when newer revisions are available, adds the global 'ttp-setup' command, and syncs user-downloaded setup.sh copies plus systemd/sudoers configs during both 'update now' and 'setup.sh update'.",
+        "Note for existing Linux VPS users on older versions: run 'curl -sSL https://github.com/ferisofa203-rgb/teamtalk-player/releases/latest/download/setup.sh -o setup.sh && chmod +x setup.sh && sudo ./setup.sh update' once via SSH so future in-chat 'update now' commands work automatically."
     ],
-    "download_url": "https://github.com/ferisofa203-rgb/teamtalk-player/releases/download/v2.2.4.1/update_patch.zip",
+    "download_url": "https://github.com/ferisofa203-rgb/teamtalk-player/releases/download/v2.2.4.2/update_patch.zip",
     "min_required_version": "2.0.0"
 }
