@@ -1,15 +1,16 @@
 {
-    "version": "2.2.4.2",
-    "release_date": "2026-12-02",
-    "title": "TeamTalk Music Player v2.2.4.2",
+    "version": "2.2.4.3",
+    "release_date": "2026-12-11",
+    "title": "TeamTalk Music Player v2.2.4.3",
     "changelog": [
-        "TeamTalk Music Player v2.2.4.2 maintenance release",
-        "Fixed: YouTube Bridge header overflow error (UND_ERR_HEADERS_OVERFLOW) on Windows and Linux. Raised internal Undici maxHeaderSize and NODE_OPTIONS --max-http-header-size to 65536 bytes across the bridge binary, launcher, systemd service, and Python process manager, and fixed the potProcess ReferenceError on shutdown.",
-        "Fixed: yt-dlp fallback JavaScript challenge solving on Linux VPS and Windows. Bundled yt-dlp-ejs in Linux builds and the in-app yt-dlp updater, fixed remote_components format, validated Node.js 22+ and QuickJS versions, and updated setup.sh to automatically install or upgrade Node.js 22+.",
-        "Fixed (Linux VPS): In-chat 'update now' now runs update.sh outside the bot systemd ProtectSystem=strict sandbox via systemd-run with logging to updater.log, preventing silent failures and version rollbacks. Added 'update force' to reinstall the current version when already up to date.",
-        "Enhanced (Linux VPS): setup.sh now automatically updates itself from GitHub Releases when newer revisions are available, adds the global 'ttp-setup' command, and syncs user-downloaded setup.sh copies plus systemd/sudoers configs during both 'update now' and 'setup.sh update'.",
-        "Note for existing Linux VPS users on older versions: run 'curl -sSL https://github.com/ferisofa203-rgb/teamtalk-player/releases/latest/download/setup.sh -o setup.sh && chmod +x setup.sh && sudo ./setup.sh update' once via SSH so future in-chat 'update now' commands work automatically."
+        "New: Favorites are now stored separately per server profile, automatically copying existing favorites once for each profile. Added 'pf s' to play favorites in shuffle order without changing your 'sh' setting.",
+        "New profile setting: 'sound_for_everyone' (default: off) lets all channel users toggle 'nz', 'enh', and 'fs'. The 'block' command now also supports blocking 'nz' and 'voice' (or 'va').",
+        "Enhanced: Help command ('h' or 'help') is now sent by Private Message from any channel and shows only the commands you are allowed to use. Clarified 'ban' and 'unban' help descriptions as bot-level bans.",
+        "New profile setting: 'play_through_ytdlp' (default: off, in Server Dialog and Web Dashboard) routes playback, mid-track recovery, and 'dl' or 'dlv' downloads directly through yt-dlp while still using YouTube Bridge for search, 'nc' explicit checks, and autoplay recommendations. Thanks to Ali.",
+        "Enhanced (AudioVault): Season storage now removes the season played longest ago instead of arbitrary cleanup.",
+        "Fixed (Windows): Moving a bot folder to another PC no longer erases DPAPI-encrypted passwords or API keys on save when they cannot be unlocked; the original encrypted values are preserved and logged to error.log.",
+        "Fixed (Linux VPS): Bot services, setup.sh, and update.sh now wait for ttp-bridge.service on port 4417 to become ready before starting bots, preventing duplicate youtube_bridge processes and EADDRINUSE port conflicts."
     ],
-    "download_url": "https://github.com/ferisofa203-rgb/teamtalk-player/releases/download/v2.2.4.2/update_patch.zip",
+    "download_url": "https://github.com/ferisofa203-rgb/teamtalk-player/releases/download/v2.2.4.3/update_patch.zip",
     "min_required_version": "2.0.0"
 }
